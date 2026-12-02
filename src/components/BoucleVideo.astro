@@ -1,0 +1,66 @@
+---
+// Video "l'administratif qui tourne en boucle", reprise du site WordPress.
+// Lecture automatique muette en boucle, uniquement quand elle est visible.
+// prefers-reduced-motion: reduce -> pas de lecture auto, controles affiches.
+---
+
+<figure class="boucle-video">
+  <video
+    data-boucle-video
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    width="1280"
+    height="720"
+    poster="/video/administratif-en-boucle.jpg"
+    aria-label="Une dirigeante débordée par les piles de dossiers, puis l'automatisation prend le relais."
+  >
+    <source src="/video/administratif-en-boucle.webm" type="video/webm" />
+    <source src="/video/administratif-en-boucle.mp4" type="video/mp4" />
+  </video>
+</figure>
+
+<style>
+  .boucle-video {
+    margin: var(--space-xl) 0;
+    border: 1px solid var(--color-carbon-line);
+    border-radius: var(--radius-field);
+    overflow: hidden;
+    background: var(--color-carbon-raised);
+  }
+
+  .boucle-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-boucle-video]');
+  if (video) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) {
+      video.controls = true;
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {
+              video.controls = true;
+            });
+          } else {
+            video.pause();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(video);
+    } else {
+      video.controls = true;
+    }
+  }
+</script>
