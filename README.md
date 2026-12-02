@@ -1,43 +1,119 @@
-# Astro Starter Kit: Minimal
+# Aflaak Innovations — site vitrine
+
+Site vitrine statique (Astro 7 + Tailwind CSS 4) pour Aflaak Innovations,
+automatisation administrative par IA pour TPE, indépendants et PME
+françaises.
+
+Voir `CLAUDE.md` pour les règles du projet, `PRODUCT.md` pour le produit et
+`DESIGN.md` pour la charte graphique (tokens, typographie, composants).
+
+## Stack
+
+- Astro 7, sortie 100 % statique (`output: 'static'`). Aucun runtime
+  serveur : o2switch ne sert que des fichiers HTML/CSS/JS/assets.
+- Tailwind CSS 4 (`src/styles/global.css`) pour les utilitaires, tokens de
+  design en variables CSS dans `:root`.
+- `@astrojs/sitemap` pour la génération automatique du sitemap.
+- JavaScript uniquement en îlots ciblés : simulateur (`src/scripts/`),
+  formulaire de contact, animations (boucle, dial, compteur).
+- Polices auto-hébergées (IBM Plex Sans / IBM Plex Mono, fichiers dans
+  `public/fonts/`), aucun appel à un CDN tiers (RGPD).
+
+## Installation
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Node >= 22.23.4 requis (voir `engines` dans `package.json`).
 
-## 🚀 Project Structure
+## Variables d'environnement
 
-Inside of your Astro project, you'll see the following folders and files:
+Le formulaire de contact (`/contact/`) poste en JSON vers un webhook n8n.
+Copier `.env.example` vers `.env` (jamais versionné) et renseigner l'URL
+réelle :
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+cp .env.example .env
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+```
+PUBLIC_CONTACT_WEBHOOK=https://n8n.example.com/webhook/contact
+```
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Sans cette variable, le formulaire affiche un message d'erreur explicite
+côté utilisateur plutôt que d'échouer silencieusement.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Commandes
 
-## 🧞 Commands
+| Commande          | Action                                                    |
+| :----------------- | :--------------------------------------------------------- |
+| `npm run dev`       | Serveur de développement, `http://localhost:4321`           |
+| `npm run build`     | Build de production dans `dist/`. Doit passer sans erreur ni warning avant toute livraison |
+| `npm run preview`   | Sert `dist/` localement pour vérification avant déploiement |
 
-All commands are run from the root of the project, from a terminal:
+## Déploiement sur o2switch (hébergement mutualisé, cPanel)
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Le site est 100 % statique : il suffit de copier le contenu de `dist/` dans
+`public_html` (ou un sous-dossier si le domaine est pointé ailleurs).
 
-## 👀 Want to learn more?
+1. Construire le site :
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+   ```sh
+   npm run build
+   ```
+
+2. Transférer le contenu de `dist/` (pas le dossier `dist/` lui-même, son
+   contenu) vers `public_html/` via rsync ou FTP :
+
+   ```sh
+   # rsync (si accès SSH disponible sur l'offre o2switch)
+   rsync -avz --delete dist/ utilisateur@serveur:public_html/
+   ```
+
+   Ou via un client FTP (FileZilla, etc.) en glissant le contenu de `dist/`
+   dans `public_html/`.
+
+3. Le fichier `public/.htaccess` est copié automatiquement dans `dist/` au
+   build (Astro copie tout `public/` à la racine du build). Il force HTTPS,
+   force la forme `www.aflaakinnovations.com`, sert `404.html` en page
+   d'erreur, ajoute des en-têtes de sécurité de base et configure la mise en
+   cache navigateur. Vérifier que les modules Apache `mod_rewrite`,
+   `mod_headers`, `mod_deflate` et `mod_expires` sont actifs sur l'offre
+   o2switch (actifs par défaut en général).
+
+4. Vérifier après déploiement : `https://www.aflaakinnovations.com` charge
+   bien, la redirection HTTP→HTTPS et sans-www→www fonctionne, le formulaire
+   de contact poste vers le webhook n8n configuré en production (variable
+   d'environnement à renseigner au build, pas après déploiement : Astro
+   inline `PUBLIC_CONTACT_WEBHOOK` au build time).
+
+Aucun déploiement n'a été effectué dans le cadre de ce chantier : ni accès
+FTP/SSH/cPanel, ni requête vers le domaine de production.
+
+## Structure
+
+```
+src/
+├── components/   Dial, LoopRupture, compteurs animés
+├── layouts/      Layout.astro (header, footer, SEO, JSON-LD)
+├── pages/        une route par fichier .astro
+├── scripts/      JS des îlots interactifs (dial, simulateur)
+└── styles/       global.css — tokens de design, source de vérité DESIGN.md
+public/
+├── fonts/        IBM Plex Sans/Mono auto-hébergées (.woff2)
+└── .htaccess     HTTPS + www forcés, sécurité, cache
+```
+
+## Qualité
+
+- Détecteur de dérive design (`impeccable detect`) : passe propre sur
+  `src/` (aucun signalement).
+- Contraste WCAG AA vérifié sur toutes les paires de couleurs du système.
+- Cibles tactiles ≥ 44×44px sur tous les contrôles interactifs.
+- `prefers-reduced-motion: reduce` coupe toutes les animations (boucle,
+  dial, compteurs), pas seulement les ralentit.
+- Un seul `<h1>` par page, navigation clavier complète, formulaire protégé
+  par honeypot (sans captcha).
+
+Détails complets : voir `RAPPORT.md`.
