@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const metiers = [
+  'Pharmacie',
+  'Laboratoire de biologie medicale',
+  'Artisan',
+  'Agence immobiliere',
+  'Architecte',
+  'Commerce de bouche',
+  'Garage automobile',
+  'Autre activite',
+];
+---
+
+<Layout
+  title="Contact — Aflaak Innovations"
+  description="Reservez un appel pour discuter de l'automatisation de votre administratif. Reponse sous 48 heures ouvrees."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Parlons de votre quotidien administratif</h1>
+      <p class="hero-lead">
+        Decrivez en quelques mots les taches qui vous prennent le plus de
+        temps. Nous revenons vers vous sous 48 heures ouvrees pour convenir
+        d'un appel.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="metier">Votre metier</label>
+          <select id="metier" name="metier" required>
+            <option value="">Selectionner</option>
+            {metiers.map((m) => (
+              <option value={m}>{m}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Votre message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field field-honeypot" aria-hidden="true">
+          <label for="societe-site">Societe</label>
+          <input
+            type="text"
+            id="societe-site"
+            name="societe_site"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" class="button-primary">Envoyer</button>
+
+        <p
+          class="form-status"
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+
+      <div class="contact-aside">
+        <p class="aside-label">Autrement</p>
+        <p>
+          <a href="mailto:koureich.akbaraly@aflaakinnovations.com"
+            >koureich.akbaraly@aflaakinnovations.com</a
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const webhookUrl = import.meta.env.PUBLIC_CONTACT_WEBHOOK as string | undefined;
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const nomInput = document.getElementById('nom') as HTMLInputElement | null;
+  const emailInput = document.getElementById('email') as HTMLInputElement | null;
+  const metierSelect = document.getElementById('metier') as HTMLSelectElement | null;
+  const messageInput = document.getElementById('message') as HTMLTextAreaElement | null;
+  const honeypot = document.getElementById('societe-site') as HTMLInputElement | null;
+
+  function setStatus(message: string, isError: boolean) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle('is-error', isError);
+    status.classList.toggle('is-success', !isError);
+  }
+
+  function emailValide(value: string) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (honeypot?.value) {
+      // Soumission automatisee : on affiche un succes silencieux sans rien envoyer.
+      setStatus('Message envoye. Nous revenons vers vous rapidement.', false);
+      form.reset();
+      return;
+    }
+
+    const nom = nomInput?.value.trim() ?? '';
+    const email = emailInput?.value.trim() ?? '';
+    const metier = metierSelect?.value ?? '';
+    const message = messageInput?.value.trim() ?? '';
+
+    if (!nom || !email || !metier || !message) {
+      setStatus('Merci de remplir tous les champs.', true);
+      return;
+    }
+
+    if (!emailValide(email)) {
+      setStatus('L\u2019adresse e-mail saisie n\u2019est pas valide.', true);
+      return;
+    }
+
+    if (!webhookUrl) {
+      setStatus(
+        'Le formulaire n\u2019est pas encore configure. Merci d\u2019ecrire directement par e-mail.',
+        true
+      );
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitButton) submitButton.disabled = true;
+    setStatus('Envoi en cours...', false);
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nom, email, metier, message }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Reponse HTTP ${response.status}`);
+      }
+
+      setStatus('Message envoye. Nous revenons vers vous sous 48 heures ouvrees.', false);
+      form.reset();
+    } catch {
+      setStatus(
+        'L\u2019envoi a echoue. Merci de reessayer ou d\u2019ecrire directement par e-mail.',
+        true
+      );
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .page-hero {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+    max-width: 22ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    max-width: 52ch;
+  }
+
+  .section {
+    padding-block: var(--space-3xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .contact-layout {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 32rem;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .field label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-paper-dim);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--color-carbon-raised);
+    border: 1px solid var(--color-carbon-line);
+    border-radius: var(--radius-field);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .field-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 14px 28px;
+    background: var(--color-brass);
+    color: var(--color-brass-text);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .button-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-status {
+    min-height: 1.5em;
+    font-size: var(--text-label-size);
+    margin: 0;
+  }
+
+  .form-status.is-success {
+    color: var(--color-signal-success);
+  }
+
+  .form-status.is-error {
+    color: var(--color-signal-error);
+  }
+
+  .contact-aside {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .aside-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-paper-dim);
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact-aside a {
+    color: var(--color-paper);
+    border-bottom: 1px solid var(--color-carbon-line);
+  }
+
+  @media (min-width: 768px) {
+    .contact-layout {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .contact-aside {
+      padding-top: 0;
+      border-top: none;
+      padding-left: var(--space-2xl);
+      border-left: 1px solid var(--color-carbon-line);
+    }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="A propos — Aflaak Innovations"
+  description="Pourquoi Aflaak Innovations automatise l'administratif des TPE et independants francais, et comment l'entreprise travaille au quotidien."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Pourquoi Aflaak Innovations existe</h1>
+      <p class="hero-lead">
+        Trop de dirigeants de TPE et d'independants passent une part
+        importante de leur semaine sur des taches qui ne demandent pas leur
+        expertise : repondre aux memes questions, relancer des factures,
+        ressaisir une information deja ecrite ailleurs. Aflaak Innovations
+        est nee pour s'occuper de cette part-la.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Notre approche</h2>
+      <p>
+        Nous ne vendons pas une plateforme a apprendre ni un logiciel a
+        remplacer. Nous connectons des agents IA aux outils que vous
+        utilisez deja — messagerie, agenda, logiciel metier — pour qu'ils
+        prennent en charge ce qui est repetitif, et vous laissent ce qui
+        demande votre jugement.
+      </p>
+      <p>
+        Chaque automatisation part d'un audit de votre fonctionnement reel,
+        pas d'un catalogue standard. Ce qui est propose est cadre avant
+        d'etre mis en place, et suivi une fois en service.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Ce que nous ne ferons pas</h2>
+      <ul class="engagement-list">
+        <li>
+          Vous annoncer un gain de temps chiffre avant d'avoir regarde votre
+          fonctionnement reel.
+        </li>
+        <li>
+          Vous faire changer de logiciel metier pour pouvoir automatiser
+          quelque chose.
+        </li>
+        <li>
+          Afficher un chiffre de gain moyen ou un temoignage client que nous
+          n'avons pas.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Qui est derriere Aflaak Innovations</h2>
+      <p>
+        Aflaak Innovations est portee par Koureich Akbaraly.
+        [A COMPLETER : parcours et motivation personnelle a detailler].
+      </p>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container">
+      <h2>Discutons de votre fonctionnement</h2>
+      <p>
+        Un appel suffit pour savoir si l'automatisation a du sens pour vous.
+      </p>
+      <a class="button-primary" href="/contact/">Reserver un appel</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .page-hero {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+    max-width: 24ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    max-width: 58ch;
+  }
+
+  .section {
+    padding-block: var(--space-2xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .prose {
+    max-width: 58ch;
+  }
+
+  .prose h2 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    max-width: 20ch;
+  }
+
+  .prose p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+  }
+
+  .engagement-list {
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .engagement-list li {
+    padding-left: var(--space-lg);
+    border-left: 2px solid var(--color-carbon-line);
+    color: var(--color-paper-dim);
+  }
+
+  .cta-final h2 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    max-width: 22ch;
+  }
+
+  .cta-final p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+    max-width: 52ch;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-xl);
+    padding: 14px 28px;
+    background: var(--color-brass);
+    color: var(--color-brass-text);
+    font-weight: 600;
+    border: none;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.08);
+  }
+</style>
