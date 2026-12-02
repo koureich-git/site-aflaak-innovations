@@ -1,0 +1,275 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Dial from '../components/Dial.astro';
+
+const metiers = [
+  'Pharmacie',
+  'Laboratoire de biologie medicale',
+  'Artisan',
+  'Agence immobiliere',
+  'Architecte',
+  'Commerce de bouche',
+  'Garage automobile',
+  'Autre activite',
+];
+---
+
+<Layout
+  title="Simulateur de temps gagne — Aflaak Innovations"
+  description="Indiquez votre metier et vos heures d'administratif par semaine : le simulateur calcule le temps que l'automatisation peut vous rendre par mois et par an."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Combien d'heures l'automatisation peut vous rendre</h1>
+      <p class="hero-lead">
+        Indiquez votre metier et le temps que vous passez chaque semaine sur
+        des taches administratives repetitives. Le calcul est immediat, fait
+        avec vos propres chiffres.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container simulateur">
+      <div class="simulateur-controls">
+        <div class="field">
+          <label for="metier">Votre metier</label>
+          <select id="metier" name="metier">
+            {metiers.map((m) => (
+              <option value={m}>{m}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="heures">Heures d'administratif par semaine</label>
+          <input
+            type="number"
+            id="heures"
+            name="heures"
+            min="0"
+            max="40"
+            step="0.5"
+            value="5"
+            inputmode="decimal"
+          />
+        </div>
+      </div>
+
+      <div class="simulateur-resultats">
+        <p class="resultat-pour">
+          Resultat pour : <span id="resultat-metier">Pharmacie</span>
+        </p>
+
+        <div class="dials">
+          <Dial id="dial-mois" unit="heures / mois" visualMax={160} />
+          <Dial id="dial-an" unit="heures / an" visualMax={1920} />
+        </div>
+
+        <p class="resultat-texte" id="resultat-texte" aria-live="polite">
+          Avec 5 heures par semaine, l'automatisation peut rendre environ 20
+          heures par mois, soit 240 heures par an.
+        </p>
+
+        <p class="hypothese">
+          Hypothese de calcul : 4 semaines par mois, 12 mois par an. Chiffres
+          calcules a partir de la valeur que vous saisissez, pas une
+          estimation moyenne par metier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container">
+      <h2>Ce calcul vous semble interessant ?</h2>
+      <p>
+        Un audit confirme precisement quelles taches sont automatisables
+        chez vous.
+      </p>
+      <a class="button-primary" href="/contact/">Reserver un appel</a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { animateDialValue } from '../scripts/dial.js';
+
+  const metierSelect = document.getElementById('metier') as HTMLSelectElement | null;
+  const heuresInput = document.getElementById('heures') as HTMLInputElement | null;
+  const resultatMetier = document.getElementById('resultat-metier');
+  const resultatTexte = document.getElementById('resultat-texte');
+  const dialMois = document.getElementById('dial-mois');
+  const dialAn = document.getElementById('dial-an');
+
+  function formatHeures(value: number) {
+    return value.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  }
+
+  function recalculer() {
+    const heuresSemaine = Math.max(0, Number(heuresInput?.value) || 0);
+    const heuresMois = heuresSemaine * 4;
+    const heuresAn = heuresMois * 12;
+
+    if (dialMois) animateDialValue(dialMois, heuresMois);
+    if (dialAn) animateDialValue(dialAn, heuresAn);
+
+    if (resultatMetier && metierSelect) {
+      resultatMetier.textContent = metierSelect.value;
+    }
+
+    if (resultatTexte) {
+      resultatTexte.textContent = `Avec ${formatHeures(heuresSemaine)} heures par semaine, l'automatisation peut rendre environ ${formatHeures(heuresMois)} heures par mois, soit ${formatHeures(heuresAn)} heures par an.`;
+    }
+  }
+
+  heuresInput?.addEventListener('input', recalculer);
+  metierSelect?.addEventListener('change', recalculer);
+
+  recalculer();
+</script>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .page-hero {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+    max-width: 24ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    max-width: 56ch;
+  }
+
+  .section {
+    padding-block: var(--space-3xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .simulateur {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .simulateur-controls {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 24rem;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .field label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-paper-dim);
+  }
+
+  .field select,
+  .field input {
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--color-carbon-raised);
+    border: 1px solid var(--color-carbon-line);
+    border-radius: var(--radius-field);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+  }
+
+  .field select:focus-visible,
+  .field input:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .simulateur-resultats {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .resultat-pour {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-paper-dim);
+  }
+
+  .resultat-pour span {
+    color: var(--color-paper);
+    font-weight: 600;
+  }
+
+  .dials {
+    margin-top: var(--space-lg);
+    display: grid;
+    gap: var(--space-xl);
+    justify-items: start;
+  }
+
+  .resultat-texte {
+    margin-top: var(--space-xl);
+    font-size: var(--text-title-size);
+    max-width: 48ch;
+  }
+
+  .hypothese {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+    font-size: var(--text-label-size);
+    max-width: 48ch;
+  }
+
+  .cta-final h2 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    max-width: 22ch;
+  }
+
+  .cta-final p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+    max-width: 52ch;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-xl);
+    padding: 14px 28px;
+    background: var(--color-brass);
+    color: var(--color-brass-text);
+    font-weight: 600;
+    border: none;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  @media (min-width: 768px) {
+    .dials {
+      grid-auto-flow: column;
+    }
+  }
+</style>
