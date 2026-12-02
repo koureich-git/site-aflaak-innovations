@@ -1,15 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import LoopRupture from '../components/LoopRupture.astro';
 import Dial from '../components/Dial.astro';
 import BoucleVideo from '../components/BoucleVideo.astro';
-
-const tasks = [
-  { label: 'Réponses clients' },
-  { label: 'Prise de rendez-vous' },
-  { label: 'Facturation et relances' },
-  { label: 'Saisie de commandes' },
-];
 ---
 
 <Layout
@@ -38,7 +30,6 @@ const tasks = [
         dans des tâches répétitives à faible valeur.
       </p>
       <BoucleVideo />
-      <LoopRupture tasks={tasks} />
     </div>
   </section>
 
