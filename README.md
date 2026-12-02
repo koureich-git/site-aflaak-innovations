@@ -52,7 +52,20 @@ côté utilisateur plutôt que d'échouer silencieusement.
 | `npm run build`     | Build de production dans `dist/`. Doit passer sans erreur ni warning avant toute livraison |
 | `npm run preview`   | Sert `dist/` localement pour vérification avant déploiement |
 
-## Déploiement sur o2switch (hébergement mutualisé, cPanel)
+## Déploiement sur Vercel (production actuelle)
+
+Le projet Vercel est relié à ce dépôt GitHub : chaque push sur `main`
+déclenche un déploiement de production, chaque autre branche un déploiement
+de prévisualisation. Configuration dans `vercel.json` (framework Astro,
+en-têtes de sécurité, cache long des assets).
+
+`PUBLIC_CONTACT_WEBHOOK` se renseigne dans Vercel > Project > Settings >
+Environment Variables, puis redéploiement (la valeur est injectée au build).
+
+HTTPS et la redirection vers le domaine principal sont gérés par Vercel
+(Settings > Domains) : aucun `.htaccess` n'est utilisé.
+
+## Déploiement alternatif sur o2switch (hébergement mutualisé, cPanel)
 
 Le site est 100 % statique : il suffit de copier le contenu de `dist/` dans
 `public_html` (ou un sous-dossier si le domaine est pointé ailleurs).
@@ -74,8 +87,8 @@ Le site est 100 % statique : il suffit de copier le contenu de `dist/` dans
    Ou via un client FTP (FileZilla, etc.) en glissant le contenu de `dist/`
    dans `public_html/`.
 
-3. Le fichier `public/.htaccess` est copié automatiquement dans `dist/` au
-   build (Astro copie tout `public/` à la racine du build). Il force HTTPS,
+3. Copier aussi `deploy/o2switch/.htaccess` à la racine de `public_html/`
+   (il n'est pas dans `public/` pour ne pas être publié sur Vercel). Il force HTTPS,
    force la forme `www.aflaakinnovations.com`, sert `404.html` en page
    d'erreur, ajoute des en-têtes de sécurité de base et configure la mise en
    cache navigateur. Vérifier que les modules Apache `mod_rewrite`,
@@ -101,8 +114,10 @@ src/
 ├── scripts/      JS des îlots interactifs (dial, simulateur)
 └── styles/       global.css — tokens de design, source de vérité DESIGN.md
 public/
-├── fonts/        IBM Plex Sans/Mono auto-hébergées (.woff2)
-└── .htaccess     HTTPS + www forcés, sécurité, cache
+└── fonts/        IBM Plex Sans/Mono auto-hébergées (.woff2)
+deploy/o2switch/
+└── .htaccess     HTTPS + www forcés, sécurité, cache (o2switch uniquement)
+vercel.json       configuration Vercel
 ```
 
 ## Qualité
