@@ -1,0 +1,242 @@
+---
+// "La boucle" puis "la rupture" : un seul moment anime, déclenché une fois
+// au passage dans le viewport (IntersectionObserver). La boucle tourne deux
+// fois (l'administratif qui tourne en rond), puis se rompt : le repere
+// laiton quitte le cercle et file vers l'etiquette "Automatise".
+// Coupe entierement si prefers-reduced-motion: reduce (etat final affiche
+// directement, sans lecture de l'animation).
+
+interface Task {
+  label: string;
+}
+
+interface Props {
+  tasks: Task[];
+}
+
+const { tasks } = Astro.props;
+const angleStep = 360 / tasks.length;
+---
+
+<div class="loop-rupture" data-loop-rupture>
+  <svg
+    class="loop-dial"
+    viewBox="0 0 240 240"
+    role="img"
+    aria-label="Cycle administratif qui se repete, puis se rompt lorsqu'il est automatise."
+  >
+    <circle class="loop-track" cx="120" cy="120" r="92" />
+
+    <g class="loop-ticks">
+      {Array.from({ length: 24 }).map((_, i) => {
+        const angle = (360 / 24) * i;
+        return (
+          <line
+            x1="120"
+            y1="22"
+            x2="120"
+            y2="30"
+            transform={`rotate(${angle} 120 120)`}
+          />
+        );
+      })}
+    </g>
+
+    <line class="rupture-line" x1="120" y1="28" x2="206" y2="-40" />
+
+    <circle class="loop-marker" r="7" cx="120" cy="28">
+      <animateMotion
+        data-anim="loop"
+        path="M120,28 A92,92 0 1,1 119.9,28"
+        dur="2.2s"
+        repeatCount="indefinite"
+      />
+    </circle>
+
+    <circle class="rupture-marker" r="7" cx="120" cy="28" opacity="0">
+      <animateMotion
+        data-anim="break"
+        path="M120,28 L206,-40"
+        dur="0.5s"
+        begin="indefinite"
+        fill="freeze"
+      />
+    </circle>
+  </svg>
+
+  <ul class="loop-tasks">
+    {tasks.map((task, i) => (
+      <li style={`--angle: ${angleStep * i}deg`}>{task.label}</li>
+    ))}
+  </ul>
+
+  <p class="loop-result" data-loop-result>
+    <span class="loop-result-mark">Automatise</span>
+  </p>
+</div>
+
+<style>
+  .loop-rupture {
+    position: relative;
+    display: grid;
+    gap: var(--space-xl);
+    justify-items: center;
+    padding-block: var(--space-xl);
+  }
+
+  .loop-dial {
+    width: min(280px, 70vw);
+    height: auto;
+    overflow: visible;
+  }
+
+  .loop-track {
+    fill: none;
+    stroke: var(--color-carbon-line);
+    stroke-width: 1;
+    transition: stroke 0.6s ease, opacity 0.6s ease;
+  }
+
+  .loop-ticks line {
+    stroke: var(--color-carbon-line);
+    stroke-width: 1;
+    transition: opacity 0.6s ease;
+  }
+
+  .loop-rupture.is-broken .loop-track,
+  .loop-rupture.is-broken .loop-ticks line {
+    opacity: 0.35;
+  }
+
+  .rupture-line {
+    stroke: var(--color-brass);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .loop-rupture.is-broken .rupture-line {
+    opacity: 1;
+  }
+
+  .loop-marker {
+    fill: var(--color-brass);
+  }
+
+  .loop-rupture.is-broken .loop-marker {
+    opacity: 0;
+  }
+
+  .rupture-marker {
+    fill: var(--color-brass);
+  }
+
+  .loop-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 32rem;
+  }
+
+  .loop-tasks li {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    color: var(--color-paper-dim);
+    border: 1px solid var(--color-carbon-line);
+    padding: var(--space-xs) var(--space-md);
+    transition: color 0.6s ease, border-color 0.6s ease;
+  }
+
+  .loop-rupture.is-broken .loop-tasks li {
+    color: var(--color-paper);
+    border-color: var(--color-carbon-line);
+  }
+
+  .loop-result {
+    margin: 0;
+    min-height: 1.5em;
+  }
+
+  .loop-result-mark {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: 600;
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-brass);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .loop-rupture.is-broken .loop-result-mark {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loop-track,
+    .loop-ticks line,
+    .rupture-line,
+    .loop-marker,
+    .rupture-marker,
+    .loop-tasks li,
+    .loop-result-mark {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  function setupLoopRupture(root: HTMLElement) {
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const loopAnim = root.querySelector(
+      'animateMotion[data-anim="loop"]'
+    ) as SVGAnimateMotionElement | null;
+    const breakAnim = root.querySelector(
+      'animateMotion[data-anim="break"]'
+    ) as SVGAnimateMotionElement | null;
+
+    const settle = () => {
+      root.classList.add('is-broken');
+    };
+
+    if (reduceMotion) {
+      // Etat final directement, aucune lecture d'animation.
+      loopAnim?.setAttribute('repeatCount', '0');
+      settle();
+      return;
+    }
+
+    let triggered = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !triggered) {
+            triggered = true;
+            // Deux tours de boucle avant la rupture.
+            window.setTimeout(() => {
+              breakAnim?.beginElement();
+              settle();
+            }, 2 * 2200);
+            observer.unobserve(root);
+          }
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(root);
+  }
+
+  document
+    .querySelectorAll<HTMLElement>('[data-loop-rupture]')
+    .forEach((el) => setupLoopRupture(el));
+</script>

@@ -8,6 +8,35 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.aflaakinnovations.com';
+
+const navItems = [
+  { href: '/', label: 'Accueil' },
+  { href: '/offres/', label: 'Offres par metier' },
+  { href: '/methode/', label: 'Comment ca marche' },
+  { href: '/simulateur/', label: 'Simulateur' },
+  { href: '/a-propos/', label: 'A propos' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Aflaak Innovations',
+  url: siteUrl,
+  description:
+    "Automatisation administrative par IA pour TPE, independants et PME francaises : agents IA connectes aux outils existants.",
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '[A COMPLETER]',
+    addressLocality: '[A COMPLETER]',
+    postalCode: '[A COMPLETER]',
+    addressCountry: '[A COMPLETER]',
+  },
+  areaServed: 'FR',
+};
 ---
 
 <!doctype html>
@@ -20,13 +49,291 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Aflaak Innovations" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="site-mark">Aflaak Innovations</a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <ul>
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <details class="nav-mobile">
+          <summary aria-label="Ouvrir le menu de navigation">Menu</summary>
+          <nav aria-label="Navigation mobile">
+            <ul>
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-name">Aflaak Innovations</p>
+          <p class="footer-tagline">Automatisation administrative par IA pour TPE et independants.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Liens legaux">
+          <ul>
+            <li><a href="/mentions-legales/">Mentions legales</a></li>
+            <li><a href="/confidentialite/">Politique de confidentialite</a></li>
+            <li><a href="mailto:koureich.akbaraly@aflaakinnovations.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer-meta">
+        <p>&copy; {new Date().getFullYear()} AFLAAK INNOVATIONS LTD.</p>
+      </div>
+    </footer>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        padding: var(--space-sm) var(--space-md);
+        background: var(--color-brass);
+        color: var(--color-brass-text);
+        font-family: var(--font-sans);
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        left: var(--space-md);
+        top: var(--space-md);
+      }
+
+      .container {
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: var(--container-pad);
+      }
+
+      /* Header */
+      .site-header {
+        border-bottom: 1px solid var(--color-carbon-line);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+
+      .site-mark {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1.0625rem;
+        color: var(--color-paper);
+        letter-spacing: -0.01em;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .site-nav ul {
+        display: flex;
+        gap: var(--space-xl);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .site-nav a {
+        font-size: var(--text-label-size);
+        font-weight: var(--text-label-weight);
+        letter-spacing: var(--text-label-tracking);
+        color: var(--color-paper-dim);
+        padding-block: var(--space-xs);
+        border-bottom: 2px solid transparent;
+      }
+
+      .site-nav a:hover {
+        color: var(--color-paper);
+      }
+
+      .site-nav a[aria-current='page'] {
+        color: var(--color-paper);
+        border-bottom-color: var(--color-brass);
+      }
+
+      .nav-mobile {
+        position: relative;
+      }
+
+      .nav-mobile summary {
+        list-style: none;
+        font-size: var(--text-label-size);
+        font-weight: var(--text-label-weight);
+        color: var(--color-paper);
+        border: 1px solid var(--color-carbon-line);
+        padding: var(--space-sm) var(--space-md);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-mobile summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .nav-mobile nav {
+        position: fixed;
+        inset: 72px 0 0 0;
+        background: var(--color-carbon);
+        padding: var(--space-xl) var(--container-pad);
+        overflow-y: auto;
+      }
+
+      .nav-mobile ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+
+      .nav-mobile a {
+        display: block;
+        font-size: var(--text-headline-size);
+        font-weight: 600;
+        color: var(--color-paper);
+        min-height: 44px;
+      }
+
+      .nav-mobile a[aria-current='page'] {
+        color: var(--color-brass);
+      }
+
+      @media (min-width: 768px) {
+        .site-nav {
+          display: block;
+        }
+
+        .nav-mobile {
+          display: none;
+        }
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--color-carbon-line);
+        margin-top: var(--space-5xl);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+        padding-block: var(--space-3xl);
+      }
+
+      .footer-name {
+        font-weight: 600;
+        color: var(--color-paper);
+      }
+
+      .footer-tagline {
+        color: var(--color-paper-dim);
+        font-size: var(--text-label-size);
+        margin-top: var(--space-xs);
+      }
+
+      .footer-nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+      }
+
+      .footer-nav a {
+        color: var(--color-paper-dim);
+        font-size: var(--text-label-size);
+      }
+
+      .footer-nav a:hover {
+        color: var(--color-paper);
+      }
+
+      .footer-meta {
+        border-top: 1px solid var(--color-carbon-line);
+        padding-block: var(--space-md);
+      }
+
+      .footer-meta p {
+        color: var(--color-paper-dim);
+        font-size: var(--text-label-size);
+        margin: 0;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
+      }
+    </style>
   </body>
 </html>
