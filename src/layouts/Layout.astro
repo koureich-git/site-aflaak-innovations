@@ -12,10 +12,10 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.aflaak
 
 const navItems = [
   { href: '/', label: 'Accueil' },
-  { href: '/offres/', label: 'Offres par metier' },
-  { href: '/methode/', label: 'Comment ca marche' },
+  { href: '/offres/', label: 'Offres par métier' },
+  { href: '/methode/', label: 'Comment ça marche' },
   { href: '/simulateur/', label: 'Simulateur' },
-  { href: '/a-propos/', label: 'A propos' },
+  { href: '/a-propos/', label: 'À propos' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -27,13 +27,13 @@ const jsonLd = {
   name: 'Aflaak Innovations',
   url: siteUrl,
   description:
-    "Automatisation administrative par IA pour TPE, independants et PME francaises : agents IA connectes aux outils existants.",
+    'Automatisation administrative par IA pour TPE, indépendants et PME françaises : agents IA connectés aux outils existants.',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '[A COMPLETER]',
-    addressLocality: '[A COMPLETER]',
-    postalCode: '[A COMPLETER]',
-    addressCountry: '[A COMPLETER]',
+    streetAddress: '[À COMPLÉTER]',
+    addressLocality: '[À COMPLÉTER]',
+    postalCode: '[À COMPLÉTER]',
+    addressCountry: '[À COMPLÉTER]',
   },
   areaServed: 'FR',
 };
@@ -125,13 +125,13 @@ const jsonLd = {
       <div class="container footer-inner">
         <div class="footer-brand">
           <p class="footer-name">Aflaak Innovations</p>
-          <p class="footer-tagline">Automatisation administrative par IA pour TPE et independants.</p>
+          <p class="footer-tagline">Automatisation administrative par IA pour TPE et indépendants.</p>
         </div>
 
-        <nav class="footer-nav" aria-label="Liens legaux">
+        <nav class="footer-nav" aria-label="Liens légaux">
           <ul>
-            <li><a href="/mentions-legales/">Mentions legales</a></li>
-            <li><a href="/confidentialite/">Politique de confidentialite</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Politique de confidentialité</a></li>
             <li><a href="mailto:koureich.akbaraly@aflaakinnovations.com">Contact</a></li>
           </ul>
         </nav>
@@ -318,7 +318,8 @@ const jsonLd = {
 
       .footer-meta {
         border-top: 1px solid var(--color-carbon-line);
-        padding-block: var(--space-md);
+        padding-top: var(--space-md);
+        padding-bottom: var(--space-md);
       }
 
       .footer-meta p {

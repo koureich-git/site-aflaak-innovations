@@ -1,4 +1,4 @@
-# Aflaak Innovations — site vitrine
+# Aflaak Innovations : site vitrine
 
 Site vitrine statique (Astro 7 + Tailwind CSS 4) pour Aflaak Innovations,
 automatisation administrative par IA pour TPE, indépendants et PME

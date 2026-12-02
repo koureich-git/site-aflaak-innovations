@@ -4,26 +4,26 @@ import Dial from '../components/Dial.astro';
 
 const metiers = [
   'Pharmacie',
-  'Laboratoire de biologie medicale',
+  'Laboratoire de biologie médicale',
   'Artisan',
-  'Agence immobiliere',
+  'Agence immobilière',
   'Architecte',
   'Commerce de bouche',
   'Garage automobile',
-  'Autre activite',
+  'Autre activité',
 ];
 ---
 
 <Layout
-  title="Simulateur de temps gagne — Aflaak Innovations"
-  description="Indiquez votre metier et vos heures d'administratif par semaine : le simulateur calcule le temps que l'automatisation peut vous rendre par mois et par an."
+  title="Simulateur de temps gagné | Aflaak Innovations"
+  description="Indiquez votre métier et vos heures d'administratif par semaine : le simulateur calcule le temps que l'automatisation peut vous rendre par mois et par an."
 >
   <section class="page-hero">
     <div class="container">
       <h1>Combien d'heures l'automatisation peut vous rendre</h1>
       <p class="hero-lead">
-        Indiquez votre metier et le temps que vous passez chaque semaine sur
-        des taches administratives repetitives. Le calcul est immediat, fait
+        Indiquez votre métier et le temps que vous passez chaque semaine sur
+        des tâches administratives répétitives. Le calcul est immédiat, fait
         avec vos propres chiffres.
       </p>
     </div>
@@ -33,7 +33,7 @@ const metiers = [
     <div class="container simulateur">
       <div class="simulateur-controls">
         <div class="field">
-          <label for="metier">Votre metier</label>
+          <label for="metier">Votre métier</label>
           <select id="metier" name="metier">
             {metiers.map((m) => (
               <option value={m}>{m}</option>
@@ -58,7 +58,7 @@ const metiers = [
 
       <div class="simulateur-resultats">
         <p class="resultat-pour">
-          Resultat pour : <span id="resultat-metier">Pharmacie</span>
+          Résultat pour : <span id="resultat-metier">Pharmacie</span>
         </p>
 
         <div class="dials">
@@ -72,9 +72,9 @@ const metiers = [
         </p>
 
         <p class="hypothese">
-          Hypothese de calcul : 4 semaines par mois, 12 mois par an. Chiffres
-          calcules a partir de la valeur que vous saisissez, pas une
-          estimation moyenne par metier.
+          Hypothèse de calcul : 4 semaines par mois, 12 mois par an. Chiffres
+          calculés à partir de la valeur que vous saisissez, pas une
+          estimation moyenne par métier.
         </p>
       </div>
     </div>
@@ -82,12 +82,12 @@ const metiers = [
 
   <section class="section cta-final">
     <div class="container">
-      <h2>Ce calcul vous semble interessant ?</h2>
+      <h2>Ce calcul vous semble intéressant ?</h2>
       <p>
-        Un audit confirme precisement quelles taches sont automatisables
+        Un audit confirme précisément quelles tâches sont automatisables
         chez vous.
       </p>
-      <a class="button-primary" href="/contact/">Reserver un appel</a>
+      <a class="button-primary" href="/contact/">Réserver un appel</a>
     </div>
   </section>
 </Layout>
@@ -155,7 +155,8 @@ const metiers = [
   }
 
   .section {
-    padding-block: var(--space-3xl);
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
     border-top: 1px solid var(--color-carbon-line);
   }
 

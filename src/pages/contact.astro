@@ -3,26 +3,26 @@ import Layout from '../layouts/Layout.astro';
 
 const metiers = [
   'Pharmacie',
-  'Laboratoire de biologie medicale',
+  'Laboratoire de biologie médicale',
   'Artisan',
-  'Agence immobiliere',
+  'Agence immobilière',
   'Architecte',
   'Commerce de bouche',
   'Garage automobile',
-  'Autre activite',
+  'Autre activité',
 ];
 ---
 
 <Layout
-  title="Contact — Aflaak Innovations"
-  description="Reservez un appel pour discuter de l'automatisation de votre administratif. Reponse sous 48 heures ouvrees."
+  title="Contact | Aflaak Innovations"
+  description="Réservez un appel pour discuter de l'automatisation de votre administratif. Réponse sous 48 heures ouvrées."
 >
   <section class="page-hero">
     <div class="container">
       <h1>Parlons de votre quotidien administratif</h1>
       <p class="hero-lead">
-        Decrivez en quelques mots les taches qui vous prennent le plus de
-        temps. Nous revenons vers vous sous 48 heures ouvrees pour convenir
+        Décrivez en quelques mots les tâches qui vous prennent le plus de
+        temps. Nous revenons vers vous sous 48 heures ouvrées pour convenir
         d'un appel.
       </p>
     </div>
@@ -42,9 +42,9 @@ const metiers = [
         </div>
 
         <div class="field">
-          <label for="metier">Votre metier</label>
+          <label for="metier">Votre métier</label>
           <select id="metier" name="metier" required>
-            <option value="">Selectionner</option>
+            <option value="">Sélectionner</option>
             {metiers.map((m) => (
               <option value={m}>{m}</option>
             ))}
@@ -62,7 +62,7 @@ const metiers = [
         </div>
 
         <div class="field field-honeypot" aria-hidden="true">
-          <label for="societe-site">Societe</label>
+          <label for="societe-site">Société</label>
           <input
             type="text"
             id="societe-site"
@@ -120,8 +120,8 @@ const metiers = [
     event.preventDefault();
 
     if (honeypot?.value) {
-      // Soumission automatisee : on affiche un succes silencieux sans rien envoyer.
-      setStatus('Message envoye. Nous revenons vers vous rapidement.', false);
+      // Soumission automatisée : on affiche un succès silencieux sans rien envoyer.
+      setStatus('Message envoyé. Nous revenons vers vous rapidement.', false);
       form.reset();
       return;
     }
@@ -143,7 +143,7 @@ const metiers = [
 
     if (!webhookUrl) {
       setStatus(
-        'Le formulaire n\u2019est pas encore configure. Merci d\u2019ecrire directement par e-mail.',
+        'Le formulaire n\u2019est pas encore configuré. Merci d\u2019écrire directement par e-mail.',
         true
       );
       return;
@@ -161,14 +161,14 @@ const metiers = [
       });
 
       if (!response.ok) {
-        throw new Error(`Reponse HTTP ${response.status}`);
+        throw new Error(`Réponse HTTP ${response.status}`);
       }
 
-      setStatus('Message envoye. Nous revenons vers vous sous 48 heures ouvrees.', false);
+      setStatus('Message envoyé. Nous revenons vers vous sous 48 heures ouvrées.', false);
       form.reset();
     } catch {
       setStatus(
-        'L\u2019envoi a echoue. Merci de reessayer ou d\u2019ecrire directement par e-mail.',
+        'L\u2019envoi a échoué. Merci de réessayer ou d\u2019écrire directement par e-mail.',
         true
       );
     } finally {
@@ -203,7 +203,8 @@ const metiers = [
   }
 
   .section {
-    padding-block: var(--space-3xl);
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
     border-top: 1px solid var(--color-carbon-line);
   }
 

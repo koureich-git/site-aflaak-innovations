@@ -55,7 +55,7 @@
 }
 
 /* ---------------------------------------------------------------------- */
-/* Tokens de design — source de verite : DESIGN.md                        */
+/* Tokens de design : source de verite : DESIGN.md                        */
 /* Aucune valeur codee en dur ailleurs : tout composant lit ces variables. */
 /* ---------------------------------------------------------------------- */
 
@@ -196,7 +196,7 @@ select:focus-visible,
 }
 
 /* prefers-reduced-motion : coupe toute animation/transition, pas seulement
-   ralentie — regle non negociable (CLAUDE.md). */
+   ralentie : regle non negociable (CLAUDE.md). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
