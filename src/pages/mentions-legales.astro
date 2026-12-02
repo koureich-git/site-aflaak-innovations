@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Mentions legales — Aflaak Innovations"
+  description="Editeur, hebergeur et informations legales du site www.aflaakinnovations.com."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Mentions legales</h1>
+      <p class="hero-lead">Derniere mise a jour : 2 decembre 2026.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Editeur du site</h2>
+      <p>
+        Le site www.aflaakinnovations.com est edite par AFLAAK INNOVATIONS
+        LTD, societe a responsabilite limitee de droit anglais (private
+        limited company).
+      </p>
+      <dl class="fact-list">
+        <div>
+          <dt>Numero d'immatriculation</dt>
+          <dd>Companies House (Angleterre et pays de Galles) : 17438718</dd>
+        </div>
+        <div>
+          <dt>Date d'immatriculation</dt>
+          <dd>4 septembre 2026</dd>
+        </div>
+        <div>
+          <dt>Capital social</dt>
+          <dd>1 GBP</dd>
+        </div>
+        <div>
+          <dt>Siege social</dt>
+          <dd>71-75 Shelton Street, Covent Garden, Londres WC2H 9JQ, Royaume-Uni</dd>
+        </div>
+        <div>
+          <dt>Adresse electronique</dt>
+          <dd>
+            <a href="mailto:koureich.akbaraly@aflaakinnovations.com"
+              >koureich.akbaraly@aflaakinnovations.com</a
+            >
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Directeur de la publication</h2>
+      <p>
+        Koureich AKBARALY, en qualite de dirigeant d'AFLAAK INNOVATIONS LTD.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Hebergeur</h2>
+      <dl class="fact-list">
+        <div>
+          <dt>Societe</dt>
+          <dd>o2switch, SAS au capital de 100 000 euros, RCS Clermont-Ferrand, SIRET 510 909 807 00032</dd>
+        </div>
+        <div>
+          <dt>Adresse</dt>
+          <dd>Chemin des Pardiaux, 63000 Clermont-Ferrand, France</dd>
+        </div>
+        <div>
+          <dt>Telephone</dt>
+          <dd>04 44 44 60 40</dd>
+        </div>
+        <div>
+          <dt>Site web</dt>
+          <dd>www.o2switch.fr</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Propriete intellectuelle</h2>
+      <p>
+        L'ensemble des contenus de ce site (textes, logo, visuels, mise en
+        page) est la propriete d'AFLAAK INNOVATIONS LTD, sauf mention
+        contraire. Toute reproduction ou reutilisation, totale ou partielle,
+        sans autorisation ecrite prealable est interdite.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Responsabilite</h2>
+      <p>
+        Les informations publiees sur ce site sont fournies a titre
+        indicatif. AFLAAK INNOVATIONS LTD s'efforce d'en assurer l'exactitude
+        mais ne peut garantir qu'elles soient exhaustives ou a jour.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Donnees personnelles</h2>
+      <p>
+        Le traitement de vos donnees personnelles est decrit dans notre
+        <a href="/confidentialite/">politique de confidentialite</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Contact</h2>
+      <p>
+        Pour toute question relative au site :
+        <a href="mailto:koureich.akbaraly@aflaakinnovations.com"
+          >koureich.akbaraly@aflaakinnovations.com</a
+        >.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .page-hero {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    font-size: var(--text-label-size);
+  }
+
+  .section {
+    padding-block: var(--space-2xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .prose {
+    max-width: 58ch;
+  }
+
+  .prose h2 {
+    font-size: var(--text-title-size);
+    font-weight: var(--text-title-weight);
+  }
+
+  .prose p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+  }
+
+  .prose a {
+    color: var(--color-paper);
+    border-bottom: 1px solid var(--color-carbon-line);
+  }
+
+  .fact-list {
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .fact-list > div {
+    padding-left: var(--space-lg);
+    border-left: 2px solid var(--color-carbon-line);
+  }
+
+  .fact-list dt {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--color-paper-dim);
+  }
+
+  .fact-list dd {
+    margin: var(--space-xs) 0 0;
+    color: var(--color-paper);
+  }
+
+  .fact-list dd a {
+    color: var(--color-paper);
+    border-bottom: 1px solid var(--color-carbon-line);
+  }
+</style>
