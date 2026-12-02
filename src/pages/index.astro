@@ -1,14 +1,269 @@
 ---
-// Page provisoire : Claude Code la remplace a la premiere etape du PROMPT.md.
 import Layout from '../layouts/Layout.astro';
+import LoopRupture from '../components/LoopRupture.astro';
+import Dial from '../components/Dial.astro';
+
+const tasks = [
+  { label: 'Reponses clients' },
+  { label: 'Prise de rendez-vous' },
+  { label: 'Facturation et relances' },
+  { label: 'Saisie de commandes' },
+];
 ---
 
 <Layout
-  title="Aflaak Innovations"
-  description="Automatisation administrative par IA pour TPE et indépendants."
+  title="Aflaak Innovations — Automatisation administrative par IA pour TPE et independants"
+  description="Agents IA connectes a vos outils existants pour automatiser reponses clients, rendez-vous, facturation et saisie. Audit avant tout deploiement."
 >
-  <main>
-    <h1>Aflaak Innovations</h1>
-    <p>Site en construction.</p>
-  </main>
+  <section class="hero">
+    <div class="container">
+      <h1>L'automatisation qui libere votre temps, pas qui le complique.</h1>
+      <p class="hero-lead">
+        Vos outils restent les memes. Nos agents IA prennent en charge les
+        taches repetitives qui remplissent vos journees : reponses aux
+        clients, prise de rendez-vous, facturation et relances, saisie de
+        commandes.
+      </p>
+      <a class="button-primary" href="/contact/">Reserver un appel</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Votre administratif tourne en boucle</h2>
+      <p>
+        Les memes e-mails, les memes relances, la meme saisie, chaque
+        semaine. Le temps qui devrait aller a votre metier reste bloque
+        dans des taches repetitives a faible valeur.
+      </p>
+      <LoopRupture tasks={tasks} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container mechanism">
+      <div class="mechanism-intro">
+        <h2>Comment ca change</h2>
+        <p>
+          Nous branchons des agents IA sur les outils que vous utilisez
+          deja : messagerie, agenda, logiciel metier. Rien a remplacer,
+          rien a reapprendre.
+        </p>
+        <a class="link-arrow" href="/methode/">Voir la methode en detail</a>
+      </div>
+
+      <ol class="mechanism-list">
+        <li>
+          <span class="mechanism-index">01</span>
+          <div>
+            <h3>Automatisation des processus</h3>
+            <p>
+              Les taches repetitives (relances, saisie, mise a jour de
+              dossiers) s'executent seules, selon vos regles.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="mechanism-index">02</span>
+          <div>
+            <h3>Assistants IA metier</h3>
+            <p>
+              Un assistant qui repond a vos clients, prend des
+              rendez-vous ou qualifie une demande, a votre place.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="mechanism-index">03</span>
+          <div>
+            <h3>Audit et cadrage IA</h3>
+            <p>
+              Avant tout deploiement, un audit identifie ce qui vaut la
+              peine d'etre automatise chez vous, et ce qui ne le vaut
+              pas.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container proof">
+      <div class="proof-text">
+        <h2>Ce que ca represente, concretement</h2>
+        <p>
+          Exemple illustratif, pas un resultat client : un artisan qui
+          consacre 6 heures par semaine a la prise de rendez-vous et aux
+          relances automatise cette tache.
+        </p>
+        <a class="link-arrow" href="/simulateur/">
+          Calculer avec vos propres chiffres
+        </a>
+      </div>
+
+      <Dial
+        id="dial-exemple"
+        unit="heures / mois"
+        visualMax={60}
+        label="Hypothese : 6 h par semaine, 4 semaines par mois"
+      />
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container">
+      <h2>Parlons de votre quotidien</h2>
+      <p>
+        Un appel suffit pour savoir si ca vaut le coup pour vous. Pas
+        d'engagement, pas de jargon.
+      </p>
+      <a class="button-primary" href="/contact/">Reserver un appel</a>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  import { initAutoDials } from '../scripts/dial.js';
+
+  const dial = document.getElementById('dial-exemple');
+  if (dial) {
+    dial.dataset.dialAuto = 'true';
+    dial.dataset.dialTarget = '24';
+  }
+
+  initAutoDials('[data-dial-auto]');
+</script>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .hero {
+    padding-block: var(--space-4xl) var(--space-3xl);
+  }
+
+  .hero h1 {
+    font-size: var(--text-display-size);
+    font-weight: var(--text-display-weight);
+    line-height: var(--text-display-leading);
+    letter-spacing: var(--text-display-tracking);
+    max-width: 18ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    max-width: 48ch;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-xl);
+    padding: 14px 28px;
+    background: var(--color-brass);
+    color: var(--color-brass-text);
+    font-weight: 600;
+    border: none;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .section {
+    padding-block: var(--space-4xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .section h2 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+    max-width: 22ch;
+  }
+
+  .section > .container > p,
+  .mechanism-intro p,
+  .proof-text p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+    max-width: 52ch;
+  }
+
+  .link-arrow {
+    display: inline-block;
+    margin-top: var(--space-lg);
+    font-size: var(--text-label-size);
+    font-weight: 600;
+    color: var(--color-paper);
+    border-bottom: 1px solid var(--color-brass);
+  }
+
+  .mechanism {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .mechanism-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-xl);
+    border-top: 1px solid var(--color-carbon-line);
+    padding-top: var(--space-xl);
+  }
+
+  .mechanism-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-lg);
+    align-items: baseline;
+  }
+
+  .mechanism-index {
+    font-family: var(--font-sans);
+    font-size: var(--text-title-size);
+    font-weight: 600;
+    color: var(--color-paper-dim);
+  }
+
+  .mechanism-list h3 {
+    font-size: var(--text-title-size);
+    font-weight: var(--text-title-weight);
+  }
+
+  .mechanism-list p {
+    margin-top: var(--space-xs);
+    color: var(--color-paper-dim);
+    max-width: 48ch;
+  }
+
+  .proof {
+    display: grid;
+    gap: var(--space-2xl);
+    justify-items: start;
+  }
+
+  .cta-final {
+    text-align: left;
+  }
+
+  @media (min-width: 1024px) {
+    .mechanism {
+      grid-template-columns: 1fr 1.4fr;
+    }
+
+    .proof {
+      grid-template-columns: 1.2fr auto;
+      align-items: center;
+    }
+  }
+</style>

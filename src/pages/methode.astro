@@ -1,0 +1,184 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const etapes = [
+  {
+    titre: 'Audit',
+    resume: 'Comprendre avant d\u2019automatiser.',
+    detail:
+      'Un echange pour observer votre fonctionnement actuel : quels outils vous utilisez, quelles taches reviennent chaque semaine, et lesquelles valent la peine d\u2019etre automatisees. Rien n\u2019est propose avant cette etape.',
+  },
+  {
+    titre: 'Conception',
+    resume: 'Une proposition claire, pas une promesse vague.',
+    detail:
+      'A partir de l\u2019audit, nous priorisons les automatisations les plus utiles et cadrons precisement ce qui sera mis en place : quoi, comment, avec quels outils, et dans quel ordre.',
+  },
+  {
+    titre: 'Mise en place',
+    resume: 'Vos outils restent les memes.',
+    detail:
+      'Les agents IA se connectent a votre messagerie, votre agenda ou votre logiciel metier existant. Aucun changement d\u2019outil impose, aucune formation lourde a prevoir.',
+  },
+  {
+    titre: 'Suivi',
+    resume: 'On verifie que ca marche vraiment.',
+    detail:
+      'Une fois en place, l\u2019automatisation est observee dans la duree : si un ajustement est necessaire pour qu\u2019elle reste utile, il est fait.',
+  },
+];
+---
+
+<Layout
+  title="Comment ca marche — Aflaak Innovations"
+  description="Methode en quatre etapes pour automatiser votre administratif : audit, conception, mise en place, suivi. Vos outils existants restent en place."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Une methode en quatre etapes, pas une boite noire</h1>
+      <p class="hero-lead">
+        Avant toute automatisation, nous observons comment vous travaillez
+        reellement. Rien n'est connecte sans que vous sachiez a quoi ca sert
+        et ce que ca change.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ol class="etapes-list">
+        {etapes.map((etape, i) => (
+          <li class="etape-item">
+            <div class="etape-head">
+              <span class="etape-index">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{etape.titre}</h2>
+                <p class="etape-resume">{etape.resume}</p>
+              </div>
+            </div>
+            <p class="etape-detail">{etape.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="container">
+      <h2>La premiere etape ne coute rien a decider</h2>
+      <p>
+        Un appel suffit pour savoir si l'audit a du sens pour votre
+        activite.
+      </p>
+      <a class="button-primary" href="/contact/">Reserver un appel</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .page-hero {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-leading);
+    letter-spacing: var(--text-headline-tracking);
+    max-width: 24ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-lg);
+    color: var(--color-paper-dim);
+    max-width: 56ch;
+  }
+
+  .section {
+    padding-block: var(--space-3xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .etapes-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2xl);
+    max-width: 44rem;
+  }
+
+  .etape-item {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-carbon-line);
+  }
+
+  .etape-item:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .etape-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-lg);
+    align-items: baseline;
+  }
+
+  .etape-index {
+    font-family: var(--font-sans);
+    font-size: var(--text-title-size);
+    font-weight: 600;
+    color: var(--color-paper-dim);
+  }
+
+  .etape-head h2 {
+    font-size: var(--text-title-size);
+    font-weight: var(--text-title-weight);
+  }
+
+  .etape-resume {
+    margin-top: var(--space-xs);
+    color: var(--color-paper-dim);
+  }
+
+  .etape-detail {
+    margin-top: var(--space-md);
+    margin-left: calc(var(--text-title-size) + var(--space-lg));
+    max-width: 48ch;
+  }
+
+  .cta-final h2 {
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    max-width: 22ch;
+  }
+
+  .cta-final p {
+    margin-top: var(--space-md);
+    color: var(--color-paper-dim);
+    max-width: 52ch;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-xl);
+    padding: 14px 28px;
+    background: var(--color-brass);
+    color: var(--color-brass-text);
+    font-weight: 600;
+    border: none;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.08);
+  }
+</style>
