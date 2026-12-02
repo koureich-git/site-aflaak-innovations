@@ -146,6 +146,16 @@ import BoucleVideo from '../components/BoucleVideo.astro';
     letter-spacing: var(--text-display-tracking);
   }
 
+  /* Ecran large : titre d'accroche sur une seule ligne, taille ajustee a la
+     largeur du conteneur (en dessous de 1024px, le retour a la ligne reste
+     necessaire). */
+  @media (min-width: 1024px) {
+    .hero h1 {
+      white-space: nowrap;
+      font-size: clamp(2rem, calc((100vw - 5rem) * 0.0355), 2.4rem);
+    }
+  }
+
   .hero-lead {
     margin-top: var(--space-lg);
     color: var(--color-paper-dim);

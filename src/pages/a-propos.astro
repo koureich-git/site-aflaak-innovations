@@ -118,6 +118,14 @@ import Layout from '../layouts/Layout.astro';
     line-height: var(--text-headline-leading);
   }
 
+  /* Ecran large : les titres depassent la colonne de lecture (58ch) pour
+     tenir sur une ligne. */
+  @media (min-width: 1024px) {
+    .prose h2 {
+      white-space: nowrap;
+    }
+  }
+
   .prose p {
     margin-top: var(--space-md);
     color: var(--color-paper-dim);
