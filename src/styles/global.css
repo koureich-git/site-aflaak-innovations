@@ -1,1 +1,209 @@
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------- */
+/* Polices auto-hebergees (IBM Plex Sans / IBM Plex Mono, sous-ensemble    */
+/* latin uniquement : couvre les caracteres francais accentues).          */
+/* Fichiers dans public/fonts/, aucun appel a un CDN tiers.                */
+/* ---------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------------- */
+/* Tokens de design — source de verite : DESIGN.md                        */
+/* Aucune valeur codee en dur ailleurs : tout composant lit ces variables. */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* Couleurs */
+  --color-carbon: #12141a;
+  --color-carbon-raised: #1a1d24;
+  --color-carbon-overlay: #20242b;
+  --color-carbon-line: #2b2f38;
+  --color-paper: #ecedef;
+  --color-paper-dim: #9299a3;
+  --color-brass: #e3a64c;
+  --color-brass-text: #12141a;
+  --color-signal-error: #e8604a;
+  --color-signal-success: #6fbe8f;
+
+  /* Typographie */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --text-display-size: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display-weight: 600;
+  --text-display-leading: 1.05;
+  --text-display-tracking: -0.02em;
+
+  --text-headline-size: clamp(1.75rem, 3vw, 2.5rem);
+  --text-headline-weight: 600;
+  --text-headline-leading: 1.15;
+  --text-headline-tracking: -0.01em;
+
+  --text-title-size: 1.25rem;
+  --text-title-weight: 600;
+  --text-title-leading: 1.3;
+
+  --text-body-size: 1.0625rem;
+  --text-body-weight: 400;
+  --text-body-leading: 1.6;
+
+  --text-label-size: 0.8125rem;
+  --text-label-weight: 500;
+  --text-label-tracking: 0.01em;
+
+  --text-data-size: 1rem;
+  --text-data-weight: 500;
+  --text-data-tracking: 0em;
+
+  --text-data-size-lg: clamp(2rem, 4vw, 2.75rem);
+
+  /* Rayons */
+  --radius-none: 0px;
+  --radius-field: 2px;
+  --radius-dial: 50%;
+
+  /* Echelle d'espacement (8px) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* Mise en page */
+  --container-max: 72rem;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+
+  /* Focus clavier (anneau laiton, pas de flou) */
+  --focus-ring: 2px solid var(--color-brass);
+  --focus-ring-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Base                                                                     */
+/* ---------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-carbon);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-carbon);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+a {
+  color: var(--color-paper);
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Anneau de focus clavier unique pour tout element interactif. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* prefers-reduced-motion : coupe toute animation/transition, pas seulement
+   ralentie — regle non negociable (CLAUDE.md). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
